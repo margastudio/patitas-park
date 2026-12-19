@@ -4,18 +4,28 @@ const W=800,H=450,GROUND_Y=360,GRAVITY=.55,JUMP=-11.5,SPEED=4.2,WORLD_W=2000;
 const SKY='#5c94fc',GRASS='#00a800',GRASS_DARK='#008800',DIRT='#c84c0c',BRICK='#c84c0c';
 function pr(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)}
 function drawCorgi(x,y,facing,frame,big,color){
-const s=big?4.2:3;
 const body=color||'#f0a030',ear='#e08020',leg='#c07020',belly='#fff8e0';
 ctx.save();ctx.translate(Math.floor(x),Math.floor(y));if(facing<0)ctx.scale(-1,1);
 if(big){
-pr(-9*s,-11*s,18*s,11*s,body);pr(-6*s,-7*s,12*s,7*s,belly);pr(-7*s,-18*s,14*s,9*s,body);
-pr(-2*s,-13*s,8*s,4*s,belly);pr(4*s,-13*s,3*s,2*s,'#2a1a0a');
-pr(-4*s,-16*s,2*s,2*s,'#1a1a1a');pr(2*s,-16*s,2*s,2*s,'#1a1a1a');
-pr(-8*s,-23*s,5*s,6*s,ear);pr(3*s,-23*s,5*s,6*s,ear);
+const s=2.8;
+pr(-22*s,-9*s,36*s,9*s,body);
+pr(-16*s,-6*s,26*s,6*s,belly);
+pr(8*s,-16*s,12*s,9*s,body);
+pr(10*s,-12*s,8*s,4*s,belly);
+pr(15*s,-12*s,3*s,2*s,'#2a1a0a');
+pr(10*s,-15*s,2*s,2*s,'#1a1a1a');
+pr(14*s,-15*s,2*s,2*s,'#1a1a1a');
+pr(8*s,-21*s,4*s,6*s,ear);
+pr(15*s,-21*s,4*s,6*s,ear);
 const legO=frame%2===0?0:1;
-pr(-8*s,0,4*s,6*s+legO,leg);pr(-2*s,0,4*s,6*s-legO,leg);pr(2*s,0,4*s,6*s+legO,leg);pr(7*s,0,4*s,6*s-legO,leg);
-pr(-13*s,-9*s,5*s,4*s,belly);
+pr(-20*s,0,4*s,5*s+legO,leg);
+pr(-10*s,0,4*s,5*s-legO,leg);
+pr(0*s,0,4*s,5*s+legO,leg);
+pr(10*s,0,4*s,5*s-legO,leg);
+pr(-28*s,-7*s,8*s,3*s,belly);
+pr(-30*s,-10*s,4*s,4*s,belly);
 }else{
+const s=3;
 pr(-8*s,-10*s,16*s,10*s,body);pr(-5*s,-6*s,10*s,6*s,belly);pr(-6*s,-16*s,12*s,8*s,body);
 pr(-2*s,-12*s,7*s,4*s,belly);pr(3*s,-12*s,3*s,2*s,'#2a1a0a');
 pr(-3*s,-15*s,2*s,2*s,'#1a1a1a');pr(1*s,-15*s,2*s,2*s,'#1a1a1a');
@@ -102,9 +112,9 @@ let g=solidAt(pl.x,pl.y,pl.vy);
 if(g!==null&&pl.vy>=0){pl.y=g;pl.vy=0;pl.onGround=true}else if(pl.y<GROUND_Y)pl.onGround=false;
 if(pl.y>GROUND_Y){pl.y=GROUND_Y;pl.vy=0;pl.onGround=true}
 if(pl.big){pl.bigTimer--;if(pl.bigTimer<=0)pl.big=false}
-const hitR=pl.big?28:20;
+const hitR=pl.big?40:20;
 for(const m of mushrooms){if(!m.active)continue;if(Math.abs(pl.x-m.x)<hitR&&Math.abs(pl.y-m.y)<hitR+10){m.active=false;pl.big=true;pl.bigTimer=400;spawnStars(m.x,m.y-20);pl.score+=50}}
-const cr=pl.big?36:28;
+const cr=pl.big?48:28;
 if(Math.abs(pl.x-pom.x)<cr&&Math.abs(pl.y-pom.y)<cr+5){
 pl.catches++;pl.score+=100+Math.floor(timeLeft*2)+(pl.big?50:0);spawnStars(pom.x,pom.y-20);
 pom.x=pl.x+(Math.random()>.5?1:-1)*(280+Math.random()*320);
