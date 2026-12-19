@@ -3,10 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patitas Park</title>
+  <title>Patitas Park — El parque virtual de mascotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <p>Loading full version...</p>
-  <script>location.href='https://github.com/margastudio/patitas-park';</script>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">🐾</div>
+      <span class="logo-text">Patitas Park.</span>
+    </a>
+    <nav>
+      <a href="#parque" class="active">🌳 El parque</a>
+      <a href="#registro">📒 Registro</a>
+    </nav>
+    <button class="btn-primary" id="btnAddHeader">+ Añadir mascota</button>
+  </header>
+
+  <!-- PARK / HERO -->
+  <section class="park-section" id="parque">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+
+    <div class="tree tree-1"><div class="tree-canopy"></div><div class="tree-trunk"></div></div>
+    <div class="tree tree-2"><div class="tree-canopy"></div><div class="tree-trunk"></div></div>
+    <div class="tree tree-3"><div class="tree-canopy"></div><div class="tree-trunk"></div></div>
+    <div class="tree tree-4"><div class="tree-canopy"></div><div class="tree-trunk"></div></div>
+
+    <div class="fence">
+      <div class="fence-post"></div><div class="fence-post"></div><div class="fence-post"></div>
+      <div class="fence-post"></div><div class="fence-post"></div><div class="fence-post"></div>
+      <div class="fence-post"></div><div class="fence-post"></div><div class="fence-post"></div>
+      <div class="fence-post"></div><div class="fence-post"></div><div class="fence-post"></div>
+    </div>
+
+    <div class="flower f1"></div>
+    <div class="flower f2"></div>
+    <div class="flower f3"></div>
+    <div class="flower f4"></div>
+    <div class="flower f5"></div>
+    <div class="flower f6"></div>
+
+    <div class="butterfly bf1">🦋</div>
+    <div class="butterfly bf2">🦋</div>
+    <div class="butterfly bf3">🦋</div>
+
+    <div class="path"></div>
+
+    <div class="hero-content">
+      <div class="badge">🐾 EL PARQUE VIRTUAL DE MASCOTAS</div>
+      <h1 class="hero-title">
+        <span>Patitas</span>
+        <span>Park.</span>
+      </h1>
+      <p class="hero-subtitle">Un rinconcito pixelado para tu mejor amigo.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="btnAddHero">+ Añadir mi mascota</button>
+        <a href="#registro" class="btn-secondary">Ver el registro →</a>
+      </div>
+    </div>
+
+    <div class="pets-layer" id="petsLayer"></div>
+  </section>
+
+  <section class="registro" id="registro">
+    <div class="section-label">EL LIBRO DEL PARQUE</div>
+    <h2 class="section-title">Registro de patitas</h2>
+    <p class="section-desc">Conoce a las mascotas que ya juegan en el parque.</p>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="todas">🐾 Todas</button>
+      <button class="filter-btn" data-filter="corgis">Corgis</button>
+      <button class="filter-btn" data-filter="salchichas">Salchichas</button>
+      <button class="filter-btn" data-filter="pelo-largo">Pelo largo</button>
+      <button class="filter-btn" data-filter="gatos">Gatos</button>
+    </div>
+
+    <div class="pets-grid" id="petsGrid"></div>
+    <div class="no-results" id="noResults">No hay mascotas con ese filtro… aún 🐾</div>
+  </section>
+
+  <footer>
+    Hecho con 💚 para <span>Patitas Park.</span>
+  </footer>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h2>Añadir mascota</h2>
+      <form id="addForm">
+        <div class="form-group">
+          <label for="petName">Nombre</label>
+          <input type="text" id="petName" placeholder="Ej: Luna" required maxlength="12" />
+        </div>
+        <div class="form-group">
+          <label for="petBreed">Raza / Tipo</label>
+          <select id="petBreed" required>
+            <option value="corgi">Corgi</option>
+            <option value="dachshund">Salchicha</option>
+            <option value="pomeranian">Pomeranian</option>
+            <option value="cat">Gato</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="btnCancel">Cancelar</button>
+          <button type="submit" class="btn-primary">Añadir al parque</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
