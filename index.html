@@ -8,22 +8,22 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#1a1a2e;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;color:#fff;overflow:hidden;user-select:none}
-h1{font-size:clamp(.65rem,2.2vw,.95rem);margin-bottom:.6rem;color:#ffe66d;text-shadow:3px 3px 0 #c47840}
-.hud{display:flex;gap:1.2rem;margin-bottom:.45rem;font-size:clamp(.42rem,1.3vw,.58rem);flex-wrap:wrap;justify-content:center}
+h1{font-size:clamp(.6rem,2vw,.9rem);margin-bottom:.5rem;color:#ffe66d;text-shadow:3px 3px 0 #c47840}
+.hud{display:flex;gap:1rem;margin-bottom:.4rem;font-size:clamp(.38rem,1.2vw,.52rem);flex-wrap:wrap;justify-content:center}
 .hud span{color:#ffe66d}
 #game{image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid #5c4033;box-shadow:0 0 0 4px #8b5a2b,0 8px 32px rgba(0,0,0,.5);background:#5c94fc;max-width:100vw;touch-action:none}
-.controls{margin-top:.7rem;font-size:clamp(.35rem,1.1vw,.5rem);color:#aaa;text-align:center;line-height:1.85}
+.controls{margin-top:.6rem;font-size:clamp(.32rem,1vw,.48rem);color:#aaa;text-align:center;line-height:1.8}
 .controls kbd{background:#333;padding:2px 5px;border-radius:3px;border:2px solid #555;color:#ffe66d}
 #overlay,#selectScreen{position:fixed;inset:0;background:rgba(10,10,30,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;text-align:center;padding:1rem}
 #overlay.hidden,#selectScreen.hidden{display:none}
-#overlay h2,#selectScreen h2{font-size:clamp(.85rem,2.8vw,1.3rem);color:#ffe66d;margin-bottom:.9rem;text-shadow:3px 3px 0 #c47840}
-#overlay p{font-size:clamp(.4rem,1.3vw,.55rem);color:#ccc;max-width:440px;line-height:1.9;margin-bottom:1.2rem}
-.btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
-button{font-family:inherit;font-size:clamp(.45rem,1.3vw,.62rem);padding:.7rem 1.2rem;background:#e52521;color:#fff;border:3px solid #fff;border-radius:4px;cursor:pointer;box-shadow:4px 4px 0 #8b0000}
+#overlay h2,#selectScreen h2{font-size:clamp(.8rem,2.5vw,1.2rem);color:#ffe66d;margin-bottom:.8rem;text-shadow:3px 3px 0 #c47840}
+#overlay p{font-size:clamp(.38rem,1.2vw,.52rem);color:#ccc;max-width:460px;line-height:1.9;margin-bottom:1.1rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+button{font-family:inherit;font-size:clamp(.4rem,1.2vw,.58rem);padding:.65rem 1.1rem;background:#e52521;color:#fff;border:3px solid #fff;border-radius:4px;cursor:pointer;box-shadow:4px 4px 0 #8b0000}
 button.secondary{background:#3d7a52;box-shadow:4px 4px 0 #1a3a25}
 button:hover{filter:brightness(1.15);transform:translateY(-2px)}
-#dogGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;max-width:420px;margin:1rem auto 1.25rem}
-.dog-btn{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.6rem .4rem;background:#2a2a4a;border:3px solid #555;border-radius:8px;box-shadow:none;font-size:.45rem;color:#ccc}
+#dogGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;max-width:420px;margin:1rem auto 1.2rem}
+.dog-btn{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.55rem .35rem;background:#2a2a4a;border:3px solid #555;border-radius:8px;box-shadow:none;font-size:.42rem;color:#ccc}
 .dog-btn.selected{border-color:#ffe66d;background:#3a3a5a;color:#ffe66d}
 .dog-btn canvas{image-rendering:pixelated}
 </style>
@@ -33,11 +33,13 @@ button:hover{filter:brightness(1.15);transform:translateY(-2px)}
 <div class="hud">
 <div>P1 <span id="score">0</span></div>
 <div id="p2scoreWrap" style="display:none">P2 <span id="score2">0</span></div>
-<div>TIME <span id="time">99</span></div>
+<div>LVL <span id="levelLabel">-</span></div>
+<div>TIME <span id="time">120</span></div>
+<div>x<span id="lives">3</span></div>
 <div>CATCH <span id="catches">0</span></div>
 </div>
 <canvas id="game" width="800" height="450"></canvas>
-<div class="controls" id="ctrlText">P1: <kbd>&larr;</kbd><kbd>&rarr;</kbd> <kbd>&uarr;</kbd>/<kbd>Z</kbd> | <kbd>R</kbd> | <kbd>M</kbd> musica</div>
+<div class="controls" id="ctrlText">Flechas / Z saltar | Golpea ? desde abajo | Aplasta gatos | Bandera = next</div>
 <div id="overlay">
 <h2>PATITAS CHASE</h2>
 <p>Cargando...</p>
