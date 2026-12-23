@@ -1,1 +1,100 @@
-<!DOCTYPE html><html><body>temp</body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"/>
+<title>Patitas Chase</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+h1{font-size:clamp(.55rem,2vw,.85rem);margin-bottom:.4rem;color:#ffe66d;text-shadow:3px 3px 0 #c47840}
+.hud{display:flex;gap:.7rem;margin-bottom:.35rem;font-size:clamp(.32rem,1.1vw,.48rem);flex-wrap:wrap;justify-content:center}
+.hud span{color:#ffe66d}
+#game{image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid #5c4033;box-shadow:0 0 0 4px #8b5a2b,0 8px 32px rgba(0,0,0,.5);background:#5c94fc;max-width:100vw;max-height:55vh;width:100%;touch-action:none}
+.controls{margin-top:.4rem;font-size:clamp(.28rem,.9vw,.42rem);color:#aaa;text-align:center;line-height:1.7}
+#overlay,#selectScreen,#onlineScreen{position:fixed;inset:0;background:rgba(10,10,30,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;text-align:center;padding:1rem}
+#overlay.hidden,#selectScreen.hidden,#onlineScreen.hidden{display:none}
+#overlay h2,#selectScreen h2,#onlineScreen h2{font-size:clamp(.75rem,2.3vw,1.15rem);color:#ffe66d;margin-bottom:.7rem;text-shadow:3px 3px 0 #c47840}
+#overlay p,#onlineScreen p{font-size:clamp(.35rem,1.1vw,.5rem);color:#ccc;max-width:460px;line-height:1.85;margin-bottom:1rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+button{font-family:inherit;font-size:clamp(.38rem,1.1vw,.55rem);padding:.6rem 1rem;background:#e52521;color:#fff;border:3px solid #fff;border-radius:4px;cursor:pointer;box-shadow:4px 4px 0 #8b0000}
+button.secondary{background:#3d7a52;box-shadow:4px 4px 0 #1a3a25}
+button.online{background:#3a6bc5;box-shadow:4px 4px 0 #1a3a6a}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button:active{transform:translateY(2px);box-shadow:2px 2px 0 #8b0000}
+#dogGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:420px;margin:1rem auto 1.1rem}
+.dog-btn{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.5rem .3rem;background:#2a2a4a;border:3px solid #555;border-radius:8px;box-shadow:none;font-size:.4rem;color:#ccc}
+.dog-btn.selected{border-color:#ffe66d;background:#3a3a5a;color:#ffe66d}
+.dog-btn canvas{image-rendering:pixelated}
+#roomCode{font-size:clamp(1rem,4vw,1.6rem);color:#ffe66d;letter-spacing:.25em;margin:.6rem 0;text-shadow:2px 2px 0 #c47840}
+#joinInput{font-family:inherit;font-size:clamp(.5rem,1.5vw,.7rem);padding:.5rem .8rem;text-align:center;text-transform:uppercase;letter-spacing:.2em;background:#2a2a4a;border:3px solid #ffe66d;color:#ffe66d;border-radius:4px;width:min(220px,80vw);margin:.5rem 0}
+#mobileControls{display:none;position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5;justify-content:space-between;align-items:flex-end;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+#mobileControls.show{display:flex}
+.mbtn{pointer-events:auto;width:72px;height:72px;border-radius:16px;border:4px solid #fff;font-family:inherit;font-size:.55rem;color:#fff;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.mbtn:active,.mbtn.pressed{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4);filter:brightness(1.15)}
+#btnLeft,#btnRight{background:#3a6bc5}
+#btnJump{background:#e52521;width:88px;height:88px;font-size:.65rem;margin-bottom:4px}
+.mleft{display:flex;gap:10px}
+.mright{display:flex}
+@media(min-width:900px) and (pointer:fine){#mobileControls{display:none!important}}
+</style>
+</head>
+<body>
+<h1>PATITAS CHASE</h1>
+<div class="hud">
+<div>P1 <span id="score">0</span></div>
+<div id="p2scoreWrap" style="display:none">P2 <span id="score2">0</span></div>
+<div>LVL <span id="levelLabel">-</span></div>
+<div>TIME <span id="time">120</span></div>
+<div>P1♥ <span id="lives">6</span></div>
+<div id="lives2Wrap" style="display:none">P2♥ <span id="lives2">6</span></div>
+<div>CATCH <span id="catches">0</span></div>
+</div>
+<canvas id="game" width="800" height="450"></canvas>
+<div class="controls" id="ctrlText">Flechas / Z saltar | Golpea ? desde abajo | Aplasta gatos | Bandera = next</div>
+<div id="mobileControls">
+  <div class="mleft">
+    <button class="mbtn" id="btnLeft" type="button">◀</button>
+    <button class="mbtn" id="btnRight" type="button">▶</button>
+  </div>
+  <div class="mright">
+    <button class="mbtn" id="btnJump" type="button">JUMP</button>
+  </div>
+</div>
+<div id="overlay">
+<h2>PATITAS CHASE</h2>
+<p>Cargando...</p>
+<div class="btns"></div>
+</div>
+<div id="selectScreen" class="hidden">
+<h2>ELEGIR PERRO</h2>
+<div id="dogGrid"></div>
+<div class="btns">
+<button id="btnBack" class="secondary">ATRAS</button>
+<button id="btnStart">JUGAR!</button>
+</div>
+</div>
+<div id="onlineScreen" class="hidden">
+<h2>ONLINE 2P</h2>
+<p>Jugá desde dos celulares (iPhone + Android).<br/>Uno crea la sala y el otro se une con el código.</p>
+<div class="btns" style="margin-bottom:1rem">
+<button id="btnHost" class="online">CREAR SALA</button>
+<button id="btnJoin" class="secondary">UNIRSE</button>
+</div>
+<div id="hostPanel" class="hidden">
+<p>Compartí este código:</p>
+<div id="roomCode">----</div>
+<p id="hostStatus" style="color:#aaa">Esperando jugador...</p>
+</div>
+<div id="joinPanel" class="hidden">
+<input id="joinInput" maxlength="4" placeholder="CODIGO" autocomplete="off"/>
+<div class="btns"><button id="btnJoinGo" class="online">ENTRAR</button></div>
+<p id="joinStatus" style="color:#aaa"></p>
+</div>
+<div class="btns" style="margin-top:1rem"><button id="btnOnlineBack" class="secondary">ATRAS</button></div>
+</div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
