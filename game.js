@@ -10,7 +10,7 @@
     );
     // Fix: loop no muere con un error
     code = code.replace(
-      'function loop(ts){const dt=Math.min(.05,(ts-lastTime)/1000||.016);lastTime=ts;try{update(dt);draw()}catch(e){console.error(e)}requestAnimationFrame(loop)}'.replace('try{update', 'update').replace('}catch(e){console.error(e)}', ';'),
+      'function loop(ts){const dt=Math.min(.05,(ts-lastTime)/1000||.016);lastTime=ts;update(dt);draw();requestAnimationFrame(loop)}',
       'function loop(ts){const dt=Math.min(.05,(ts-lastTime)/1000||.016);lastTime=ts;try{update(dt);draw()}catch(e){console.error(e)}requestAnimationFrame(loop)}'
     );
     // NEXT LEVEL verde
@@ -18,7 +18,7 @@
       "o.querySelector('.btns').innerHTML='<button id=\"btnNext\">SIGUIENTE NIVEL</button>';",
       "o.querySelector('.btns').innerHTML='<button id=\"btnNext\" class=\"secondary\">NEXT LEVEL</button>';"
     );
-    // TRY AGAIN rojo (botón primario) en game over / tiempo
+    // TRY AGAIN rojo en game over / tiempo
     code = code.replace(
       "o.querySelector('.btns').innerHTML='<button id=\"btnAgain\">OTRA VEZ</button><button id=\"btnMenu\" class=\"secondary\">MENU</button>';",
       "o.querySelector('.btns').innerHTML='<button id=\"btnAgain\">TRY AGAIN</button><button id=\"btnMenu\" class=\"secondary\">MENU</button>';"
