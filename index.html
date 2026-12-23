@@ -11,7 +11,7 @@ body{background:#1a1a2e;min-height:100vh;min-height:100dvh;display:flex;flex-dir
 h1{font-size:clamp(.55rem,2vw,.85rem);margin-bottom:.4rem;color:#ffe66d;text-shadow:3px 3px 0 #c47840}
 .hud{display:flex;gap:.7rem;margin-bottom:.35rem;font-size:clamp(.32rem,1.1vw,.48rem);flex-wrap:wrap;justify-content:center}
 .hud span{color:#ffe66d}
-#game{image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid #5c4033;box-shadow:0 0 0 4px #8b5a2b,0 8px 32px rgba(0,0,0,.5);background:#5c94fc;max-width:100vw;max-height:55vh;width:100%;touch-action:none}
+#game{image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid #5c4033;box-shadow:0 0 0 4px #8b5a2b,0 8px 32px rgba(0,0,0,.5);background:#5c94fc;aspect-ratio:16/9;width:min(960px,96vw,calc(58vh * 16 / 9));height:auto;max-height:58vh;touch-action:none;display:block}
 .controls{margin-top:.4rem;font-size:clamp(.28rem,.9vw,.42rem);color:#aaa;text-align:center;line-height:1.7}
 #overlay,#selectScreen,#onlineScreen{position:fixed;inset:0;background:rgba(10,10,30,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;text-align:center;padding:1rem}
 #overlay.hidden,#selectScreen.hidden,#onlineScreen.hidden{display:none}
