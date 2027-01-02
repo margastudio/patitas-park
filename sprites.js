@@ -1,4 +1,4 @@
-// 3D sprites (CC BY Sketchfab) — split b64
+// 3D sprites CC BY Sketchfab
 (function(){
   function loadParts(parts){
     return Promise.all(parts.map(u=>fetch(u).then(r=>r.text()))).then(ts=>ts.join('').replace(/\s+/g,''));
@@ -12,7 +12,7 @@
   function boot(){
     Promise.all([
       loadParts(['corgi_a.b64','corgi_b.b64']).then(loadImg),
-      loadParts(['pom_a.b64','pom_b.b64']).then(loadImg)
+      loadParts(['pom_p0.b64','pom_p1.b64','pom_p2.b64']).then(loadImg)
     ]).then(([corgi,pom])=>{
       if(corgi)SPRITES.corgi=corgi;
       if(pom)SPRITES.pom=pom;
