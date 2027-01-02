@@ -1,28 +1,28 @@
-// Override drawDog / drawPom with 3D-rendered sprites (CC BY Sketchfab)
+// 3D sprites (CC BY Sketchfab) — split b64
 (function(){
+  function loadParts(parts){
+    return Promise.all(parts.map(u=>fetch(u).then(r=>r.text()))).then(ts=>ts.join('').replace(/\s+/g,''));
+  }
   const SPRITES={};
-  function load(){
-    return Promise.all([
-      fetch('corgi.b64').then(r=>r.text()).then(t=>{
-        const img=new Image(); img.src='data:image/png;base64,'+t.trim();
-        return new Promise(res=>{img.onload=()=>{SPRITES.corgi=img;res();};img.onerror=res;});
-      }),
-      fetch('pom.b64').then(r=>r.text()).then(t=>{
-        const img=new Image(); img.src='data:image/png;base64,'+t.trim();
-        return new Promise(res=>{img.onload=()=>{SPRITES.pom=img;res();};img.onerror=res;});
-      })
-    ]);
+  function loadImg(b64){
+    const img=new Image();
+    img.src='data:image/png;base64,'+b64;
+    return new Promise(res=>{img.onload=()=>res(img);img.onerror=()=>res(null);});
   }
   function boot(){
-    load().then(()=>{
+    Promise.all([
+      loadParts(['corgi_a.b64','corgi_b.b64']).then(loadImg),
+      loadParts(['pom_a.b64','pom_b.b64']).then(loadImg)
+    ]).then(([corgi,pom])=>{
+      if(corgi)SPRITES.corgi=corgi;
+      if(pom)SPRITES.pom=pom;
       if(typeof drawDog==='function'){
         const _dog=drawDog;
         drawDog=function(x,y,facing,frame,big,dogKey){
           const img=SPRITES.corgi;
           if(img&&img.complete&&img.naturalWidth){
             const ctx=document.getElementById('game').getContext('2d');
-            ctx.save();
-            ctx.translate(Math.floor(x),Math.floor(y));
+            ctx.save();ctx.translate(Math.floor(x),Math.floor(y));
             if(facing<0)ctx.scale(-1,1);
             const bounce=(frame%8<4)?0:1;
             const L=big?2.1:1.0;
@@ -30,9 +30,7 @@
             if(dogKey==='corgi_dark')ctx.filter='brightness(0.55) saturate(0.7)';
             else if(dogKey==='golden')ctx.filter='sepia(0.25) saturate(1.2)';
             ctx.drawImage(img,-w/2,-h+bounce,w,h);
-            ctx.filter='none';
-            ctx.restore();
-            return;
+            ctx.filter='none';ctx.restore();return;
           }
           return _dog(x,y,facing,frame,big,dogKey);
         };
@@ -43,19 +41,17 @@
           const img=SPRITES.pom;
           if(img&&img.complete&&img.naturalWidth){
             const ctx=document.getElementById('game').getContext('2d');
-            ctx.save();
-            ctx.translate(Math.floor(x),Math.floor(y));
+            ctx.save();ctx.translate(Math.floor(x),Math.floor(y));
             if(facing<0)ctx.scale(-1,1);
             const bounce=(frame%8<4)?0:1;
             ctx.drawImage(img,-17,-32+bounce,34,32);
-            ctx.restore();
-            return;
+            ctx.restore();return;
           }
           return _pom(x,y,facing,frame);
         };
       }
     });
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,50));
-  else setTimeout(boot,50);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,80));
+  else setTimeout(boot,80);
 })();
